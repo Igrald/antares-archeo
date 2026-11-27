@@ -1,4 +1,4 @@
-# Antares Archeo
+﻿# Antares Archeo
 
 *por Igor Martins*
 
@@ -21,7 +21,7 @@ Há duas versões do mesmo programa, com os mesmos recursos. Escolha uma:
 
 O `AntaresArcheo.exe` tem cerca de 45 a 65 MB.
 
-1. Abra a página de **[Releases](https://github.com/USUARIO/REPOSITORIO/releases/latest)**.
+1. Abra a página de **[Releases](https://github.com/Igrald/antares-archeo/releases/latest)**.
 2. Na seção **Assets**, clique em `AntaresArcheo_Janela.zip`.
 3. Clique com o botão direito no arquivo baixado e escolha **Extrair tudo**.
 4. Dentro da pasta extraída, dê dois cliques em `AntaresArcheo.exe` para executar o programa.
@@ -115,7 +115,7 @@ O Antares Archeo foi criado por **Igor Martins**, formado em Tecnologia em Banco
 
 O projeto nasceu de uma necessidade real: ao limpar o disco, acabava entrando em várias pastas parecidas sem saber quais eram as maiores nem o que podia apagar. Faltava uma ferramenta simples e segura, que mostrasse o que ocupa espaço sem mexer em nada.
 
-O projeto é aberto para uso, estudo e melhorias. Sugestões são bem-vindas: abra uma *issue* neste repositório. Veja também os outros projetos do autor em [github.com/USUARIO](https://github.com/USUARIO).
+O projeto é aberto para uso, estudo e melhorias. Sugestões são bem-vindas: abra uma *issue* neste repositório. Veja também os outros projetos do autor em [github.com/Igrald](https://github.com/Igrald).
 
 ## Licença
 
