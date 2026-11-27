@@ -762,7 +762,7 @@ def start_dups(path, min_mb):
     if DUP["running"]:
         raise ApiError("Busca de duplicados ja em andamento.")
     scope = find_node(path)
-    DUP.update(running=True, phase="Agrupando por tamanho", done=0, total=1, result=None, error=None)
+    DUP.update(running=True, phase="Agrupando por tamanho", done=0, total=1, result=None, error=None, scope=path)
     threading.Thread(target=run_dups, args=(scope, int(float(min_mb) * 1048576)), daemon=True).start()
 
 
@@ -1844,7 +1844,7 @@ async function poll(){clearTimeout(S.pt);let st;try{st=await api('/api/status')}
 function renderProgress(st){const p=$('#prog');$('#bCancel').style.display=st.scanning?'':'none';$('#bScan').disabled=st.scanning;
  if(!st.scanning){p.style.display='none';return}p.style.display='';
  p.innerHTML=`<b>Analisando…</b> ${st.files.toLocaleString('pt-BR')} arquivos · ${st.dirs.toLocaleString('pt-BR')} pastas · ${fmt(st.bytes)} · ${Math.round(st.elapsed)}s ${st.threads?`· <span class="mut">${modeTxt(st)}</span> `:''}${st.errors?`· <span class="mut">${st.errors} itens sem acesso</span>`:''}<div class="prog" style="margin:8px 0"><div style="width:100%;opacity:.5"></div></div><div class="path">${esc(trunc(st.current,160))}</div>`}
-async function navigate(path){try{S.data=await api('/api/tree?path='+encodeURIComponent(path));S.cur=path;S.root=S.status&&S.status.root;S.sel.clear();render()}catch(e){toast(e.message,1)}}
+async function navigate(path){try{S.data=await api('/api/tree?path='+encodeURIComponent(path));S.cur=path;S.root=S.status&&S.status.root;S.sel.clear();S.dups=S.sim=S.types=null;S.f.rows=null;{const z=S.data.size;S.f.min=z>5*2**30?100:z>500*2**20?10:z>50*2**20?1:0}render()}catch(e){toast(e.message,1)}}
 
 /* ---------- picker de pastas (usado para analisar e para mover) ---------- */
 function pickFolder({title,start,ok,onPick,}){
@@ -2023,7 +2023,7 @@ function viewDups(){const v=$('#view');
 async function pollDups(quiet){clearTimeout(dupT);let st;try{st=await api('/api/dups/status')}catch(e){return}if(S.tab!=='dups')return;const p=$('#dProg');if(!p)return;
  if(st.running){p.innerHTML=`<div>${esc(st.phase)}… ${st.total>1?Math.min(100,Math.round(st.done/st.total*100))+'%':''}</div><div class="prog" style="margin-top:6px"><div style="width:${st.total>1?Math.min(100,st.done/st.total*100):5}%"></div></div>`;dupT=setTimeout(pollDups,600)}
  else if(st.error){p.innerHTML='<span style="color:#f43f5e">Erro: '+esc(st.error)+'</span>'}
- else if(st.result){S.dups=st.result;p.innerHTML='';showDups()}else if(!quiet)p.innerHTML=''}
+ else if(st.result&&st.scope===S.cur){S.dups=st.result;p.innerHTML='';showDups()}else if(!quiet)p.innerHTML=''}
 function showDups(){const r=S.dups,el=$('#dRes');if(!el)return;if(!r.groups.length){el.innerHTML='<div class="panel">'+IC('check')+' Nenhum duplicado encontrado.</div>';return}
  el.innerHTML=`<div class="panel"><b>${r.total_groups.toLocaleString('pt-BR')} grupos</b> · espaço desperdiçado: <b>${fmt(r.wasted)}</b></div>`+r.groups.map((g,gi)=>`<div class="grp"><div class="gh"><b>${g.files.length} cópias</b><span>${fmt(g.size)} cada</span><span class="mut">desperdício: ${fmt(g.size*(g.files.length-1))}</span><span class="grow"></span><button data-act="selgrp" data-src="dups" data-g="${gi}">Selecionar grupo</button><button data-act="mark" data-g="${gi}">Marcar extras</button></div><table>${g.files.map(f=>`<tr><td style="width:30px">${ck(f.path,g.size,f.win)}</td><td><span class="path" style="color:var(--tx)">${esc(f.path)}</span>${wBadge(f.win)}${mkBadge(f.mk)}</td><td class="n mut">${fdate(f.mtime)}</td><td class="n">${acts(f.path)}</td></tr>`).join('')}</table></div>`).join('')}
 function markExtras(gi){const g=(S.dups||{}).groups[gi];if(!g)return;let fora=0;g.files.forEach((f,i)=>{if(f.win){fora++;S.sel.delete(f.path);return}if(i>0)S.sel.set(f.path,{size:g.size,w:''});else S.sel.delete(f.path)});if(fora)toast(`${fora} item(ns) do Windows ou de programas ficaram de fora, de propósito.`);updSel()}

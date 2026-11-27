@@ -779,7 +779,7 @@ def start_dups(path, min_mb):
     if DUP["running"]:
         raise ApiError("Busca de duplicados ja em andamento.")
     scope = find_node(path)
-    DUP.update(running=True, phase="Agrupando por tamanho", done=0, total=1, result=None, error=None)
+    DUP.update(running=True, phase="Agrupando por tamanho", done=0, total=1, result=None, error=None, scope=path)
     threading.Thread(target=run_dups, args=(scope, int(float(min_mb) * 1048576)), daemon=True).start()
 
 
@@ -1741,6 +1741,10 @@ def navigate(path):
         ui.notify(str(e), type="negative")
         return
     G.cur = path
+    G.dups = G.sim = G.types = None  # resultados das abas pertencem a UMA pasta: ao trocar de pasta, recalcular
+    G.files["res"] = None
+    G.files["min"] = None
+    G.dup_shown = 40
     G.sel.clear()
     G.tables.clear()
     sel_bar.refresh()
@@ -2893,7 +2897,7 @@ def index():
             dup_progress.refresh()
         elif G.dup_was:
             G.dup_was = False
-            G.dups = DUP["result"]
+            G.dups = DUP["result"] if DUP.get("scope") == G.cur else None  # so vale para a pasta em que foi pedido
             dup_progress.refresh()
             dup_results.refresh()
             if DUP.get("error"):
