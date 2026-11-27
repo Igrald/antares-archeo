@@ -1,0 +1,114 @@
+ANTARES ARCHEO  -  Gerenciador de arquivos   (versão do NAVEGADOR)
+=====================================================================
+Veja o que está ocupando espaço no seu computador: pastas e arquivos mais pesados, gráficos
+clicáveis (rosca, barras, treemap), tipos de arquivo, duplicados e nomes parecidos, além de
+verificar a saúde e a temperatura do disco.
+
+É GRATUITO. Ele NUNCA apaga, move, renomeia ou altera arquivos seus: só lê o disco e, quando
+você pedir, abre o Explorer já no item escolhido. Quem decide o que apagar é você.
+
+COMO ISSO FUNCIONA (e por que é seguro)
+O programa roda no SEU computador. O navegador é apenas a tela dele: a página que você vê é
+servida localmente (endereço 127.0.0.1) e só aceita conexões do próprio computador.
+Nenhum arquivo, nome ou dado seu vai para a internet. Não há conta, anúncio nem envio de nada.
+
+
+COMO USAR
+---------
+Precisa só do Python 3.9 ou mais novo (https://www.python.org). Não precisa instalar nada
+além disso: o programa usa apenas o que já vem com o Python, por isso abre na hora.
+
+    python antares_archeo.py
+
+(ou dê dois cliques em "Abrir.bat"). O navegador abre sozinho.
+Para sair: botão "Encerrar" no topo da página (ou feche a janela preta do terminal).
+
+Quer um programa de janela, sem navegador e sem Python? Baixe o AntaresArcheo.exe na página de
+Releases do projeto no GitHub (versão de janela).
+
+
+NO PROGRAMA
+-----------
+1. "Procurar..." (ou digite um caminho como C:\ ou \\servidor\pasta) e "Analisar".
+   Analisar o disco C: inteiro pode levar alguns minutos (o X vermelho cancela). Pastas do
+   sistema que o Windows não deixa ler aparecem como "sem acesso".
+2. Clique numa fatia do gráfico (ou numa pasta da tabela) para entrar nela. A seta para cima
+   e a barra de caminho voltam. O ícone de setas reanalisa.
+3. Abas: Pasta atual | Maiores arquivos | Por tipo | Duplicados | Nomes parecidos | Filtros.
+4. Marque arquivos com as caixinhas (ou "Selecionar tudo" / "Selecionar grupo"). Na barra que
+   aparece embaixo: "Mostrar selecionados no Explorer", "Copiar caminhos" e "Limpar seleção".
+5. "Cores": escolha o degradê dos gráficos (ou "Personalizado…"). Nos degradês, o tom mais
+   escuro é o do item mais pesado; o mais claro, o do mais leve.
+
+
+AVISOS DO WINDOWS  (feito na hora, em cada computador)
+------------------------------------------------------
+O programa descobre sozinho, no SEU PC, o que é do Windows (pasta do sistema, Program Files,
+ProgramData, pagefile.sys, hiberfil.sys, Lixeira, Recovery, arquivos marcados como "de sistema"
+pelo próprio Windows etc.) e avisa com o selo (escudo) WINDOWS e uma faixa vermelha ao entrar nessas
+pastas. Itens do WINDOWS não podem ser marcados (o programa nunca apaga nada; o aviso é para você ter cuidado ao manusear esses itens depois, no Windows). Programas e dados de aplicativos ganham um
+selo amarelo e um alerta ao marcar. "Selecionar tudo" deixa esses itens de fora de propósito.
+
+
+FILTROS  (aba "Filtros", ao lado de "Nomes parecidos")
+-------------------------------------------------------
+Para você não correr o risco de apagar o que é seu. Primeiro escolha o que fazer, depois CLIQUE
+nos tipos que quiser (cada tipo é um botão que liga e desliga) ou DIGITE qualquer tipo (ex.: .clip):
+  - Esconder arquivos: arquivos destes tipos somem das listas.
+  - Esconder pastas: se o tipo estiver dentro da pasta, em qualquer nível, a pasta inteira some
+    (assim você não apaga uma pasta com coisa sua dentro).
+  - Só avisar: a pasta aparece com o aviso "contém .clip (3)".
+  - Mostrar só estes: só aparecem esses arquivos e as pastas que os têm.
+Os tipos vêm agrupados (planilhas, documentos, arte e design, imagens, código, bancos de dados,
+projetos de vídeo e áudio, vídeos e músicas, senhas e chaves), com "marcar todos" e "limpar" por grupo.
+Os filtros só escondem o que aparece: nada é apagado ou alterado. Ficam salvos neste computador.
+
+MENU DE OPÇÕES  (engrenagem, no canto direito)
+----------------------------------------------
+Passe o mouse em cada item para ler o que ele faz. Antes de qualquer um, o programa pergunta
+"tem certeza?".
+
+  Modo leve (desligado por padrão)
+      Analisa com 1 leitura por vez e prioridade baixa: demora mais, mas deixa o computador mais
+      livre. Bom para PCs fracos. Desligado, usa 4 leituras em paralelo (2 se o disco for HDD,
+      detectado automaticamente).
+
+  Temperatura
+      Mostra no topo a temperatura do DISCO em tempo real (se o disco informar).
+      O Windows pede permissão de administrador só para ler o sensor.
+
+  Verificação leve do disco  (10 a 20 segundos)
+      Lê o relatório de saúde do próprio disco: estado geral, temperatura, vida útil (desgaste),
+      horas ligado, erros de leitura/escrita e se o volume pede verificação. Mostra um relatório
+      com gráficos que você pode BAIXAR como imagem (PNG). Ao fechar, o programa avisa que o
+      relatório é perdido, para você não perder a chance de baixar.
+      Os valores vêm do disco de cada pessoa. HDDs não informam vida útil: nesse caso o relatório
+      diz "não informada" em vez de inventar um número.
+      Pede permissão de administrador para os detalhes; se você recusar, mostra só o estado geral.
+
+  Verificação pesada do disco  (demorada)
+      CUIDADO: se o disco já estiver com defeito (barulhos, travamentos, erros), evite repetir esta
+      verificação várias vezes e faça backup antes. Ler o disco inteiro de uma vez exige bastante
+      dele e, num HDD com problema, pode piorar a falha. Em disco saudável não há problema.
+      Roda o chkdsk em modo de EXAME (não corrige nada). Se o chkdsk não puder examinar o disco
+      neste PC, faz um teste de leitura de todos os arquivos (só leitura, mostra progresso e dá
+      para cancelar). Pode levar de minutos a horas.
+
+
+O QUE O PROGRAMA GRAVA
+----------------------
+- Suas preferências e filtros (cores, modo leve, tipos filtrados): no navegador (localStorage).
+- Arquivos temporários das verificações de disco, na pasta AntaresArcheo dentro de
+  %LOCALAPPDATA%\AntaresArcheo (pode apagar à vontade).
+- A imagem do relatório, só se você clicar em "Baixar imagem".
+Nada mais. Seus arquivos nunca são tocados.
+
+
+NOTAS
+-----
+- Duplicados: compara o conteúdo dos arquivos de verdade. "Marcar extras" marca todas as
+  cópias menos a mais antiga.
+- Nomes parecidos NÃO são necessariamente iguais: confira antes de apagar qualquer coisa.
+- Windows: todos os recursos. macOS/Linux: a análise e os gráficos devem funcionar (não
+  testado), mas "Mostrar selecionados no Explorer" com vários itens e as verificações de
+  disco/temperatura só existem no Windows.

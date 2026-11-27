@@ -1,0 +1,15 @@
+LOGO  -  ANTARES ARCHEO  (Gerenciador de arquivos)
+==================================================
+Uma estrela de 8 pontas (Antares, a estrela vermelha do Escorpião) pousada numa caixa de arquivo
+aberta (Archeo, de "arquivo"). Cor: degradê laranja (#fb923c) para vermelho (#ef4444), a cor da
+Antares.
+
+Arquivos:
+  antares_archeo.svg            marca sozinha, vetorial (use em sites, README, etc.)
+  antares_archeo_completo.svg   marca + nome "Antares Archeo" + subtítulo "Gerenciador de arquivos"
+  antares_archeo_256.png        256 x 256, fundo transparente
+  antares_archeo_512.png        512 x 512, fundo transparente
+  antares_archeo.ico            ícone do Windows (16 a 256 px), usado no .exe e na janela
+
+O logo foi desenhado do zero para este projeto (formas geométricas simples), sem usar ou copiar
+símbolos de terceiros. Pode usar à vontade no projeto.
